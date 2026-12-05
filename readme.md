@@ -20,6 +20,7 @@ and `matches`.
   * [`select(selector[, tree])`](#selectselector-tree)
   * [`selectAll(selector[, tree])`](#selectallselector-tree)
 * [Support](#support)
+* [Unsupported](#unsupported)
 * [Syntax tree](#syntax-tree)
 * [Compatibility](#compatibility)
 * [Related](#related)
@@ -310,6 +311,86 @@ Yields:
 
 * \* — not supported in `matches`
 * `:any()` and `:matches()` are renamed to `:is()` in CSS
+
+## Unsupported
+
+* [ ] ¶ `#id` (id selector)
+* [ ] ¶ `.class` (class selector)
+* [ ] † `||` (column combinator)
+* [ ] † `ns|E` (namespace type selector)
+* [ ] † `*|E` (any namespace type selector)
+* [ ] † `|E` (no namespace type selector)
+* [ ] † `[ns|attr]` (namespace attribute)
+* [ ] † `[*|attr]` (any namespace attribute)
+* [ ] † `[|attr]` (no namespace attribute)
+* [ ] † `:active` (pseudo-class)
+* [ ] ¶ `:any-link` (pseudo-class)
+* [ ] † `:autofill` (pseudo-class)
+* [ ] † `:buffering` (pseudo-class)
+* [ ] ¶ `:checked` (pseudo-class)
+* [ ] § `:closed` (pseudo-class)
+* [ ] † `:current` (pseudo-class)
+* [ ] † `:current()` (functional pseudo-class)
+* [ ] † `:default` (pseudo-class)
+* [ ] † `:defined` (pseudo-class)
+* [ ] ¶ `:dir()` (functional pseudo-class)
+* [ ] ¶ `:disabled` (pseudo-class)
+* [ ] ¶ `:enabled` (pseudo-class)
+* [ ] † `:focus` (pseudo-class)
+* [ ] † `:focus-visible` (pseudo-class)
+* [ ] † `:focus-within` (pseudo-class)
+* [ ] † `:fullscreen` (pseudo-class)
+* [ ] † `:future` (pseudo-class)
+* [ ] § `:host()` (functional pseudo-class)
+* [ ] § `:host-context()` (functional pseudo-class)
+* [ ] † `:hover` (pseudo-class)
+* [ ] ¶ `:in-range` (pseudo-class)
+* [ ] † `:indeterminate` (pseudo-class)
+* [ ] ¶ `:invalid` (pseudo-class)
+* [ ] ¶ `:lang()` (functional pseudo-class)
+* [ ] † `:link` (pseudo-class)
+* [ ] † `:local-link` (pseudo-class)
+* [ ] † `:modal` (pseudo-class)
+* [ ] † `:muted` (pseudo-class)
+* [ ] ‖ `:nth-child(n of S)` (functional pseudo-class;
+  note: scoping to parents is not supported)
+* [ ] † `:nth-col()` (functional pseudo-class)
+* [ ] ‖ `:nth-last-child(n of S)` (functional pseudo-class;
+  note: scoping to parents is not supported)
+* [ ] † `:nth-last-col()` (functional pseudo-class)
+* [ ] § `:open` (pseudo-class)
+* [ ] ¶ `:optional` (pseudo-class)
+* [ ] ¶ `:out-of-range` (pseudo-class)
+* [ ] † `:past` (pseudo-class)
+* [ ] † `:paused` (pseudo-class)
+* [ ] † `:placeholder-shown` (pseudo-class)
+* [ ] † `:playing` (pseudo-class)
+* [ ] ¶ `:read-only` (pseudo-class)
+* [ ] ¶ `:read-write` (pseudo-class)
+* [ ] ¶ `:required` (pseudo-class)
+* [ ] † `:seeking` (pseudo-class)
+* [ ] † `:stalled` (pseudo-class)
+* [ ] † `:target` (pseudo-class)
+* [ ] † `:target-within` (pseudo-class)
+* [ ] † `:user-invalid` (pseudo-class)
+* [ ] ¶ `:valid` (pseudo-class)
+* [ ] † `:visited` (pseudo-class)
+* [ ] † `:volume-locked` (pseudo-class)
+* [ ] § `:where()` (functional pseudo-class)
+* [ ] † `::before` (pseudo-elements: none are supported)
+
+###### Notes
+
+* † — needs a user,
+  browser,
+  interactivity,
+  scripting,
+  or whole CSS to make sense
+* § — too new,
+  the spec is still changing
+* ¶ — only makes sense for HTML;
+  use [`hast-util-select`][github-hast-util-select]
+* ‖ — pr wanted!
 
 ## Syntax tree
 
