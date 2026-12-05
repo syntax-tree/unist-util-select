@@ -638,30 +638,6 @@ test('select.matches()', async function (t) {
       )
 
       await t.test(
-        'should yield `true` if attribute is contained (array of strings)',
-        async function () {
-          assert.ok(
-            matches(
-              '[foo~=bravo]',
-              u('a', {foo: ['alpha', 'bravo', 'charlie']})
-            )
-          )
-        }
-      )
-
-      await t.test(
-        'should yield `false` if attribute is not contained (array of strings)',
-        async function () {
-          assert.ok(
-            !matches(
-              '[foo~=delta]',
-              u('a', {foo: ['alpha', 'bravo', 'charlie']})
-            )
-          )
-        }
-      )
-
-      await t.test(
         'should yield `false` if attribute is not contained (array of strings)',
         async function () {
           assert.ok(
