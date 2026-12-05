@@ -880,17 +880,25 @@ test('select.matches()', async function (t) {
         assert.ok(matches('a:has( b  ,\t p )', u('a', [u('b')])))
       })
 
-      assert.ok(
-        matches('a:has(> b)', u('a', [u('b')])),
-        'should yield `true` for relative direct child selector'
+      await t.test(
+        'should yield `true` for relative direct child selector',
+        async function () {
+          assert.ok(matches('a:has(> b)', u('a', [u('b')])))
+        }
       )
-      assert.ok(
-        !matches('a:has(> c)', u('a', [u('b', [u('c')])])),
-        'should yield `false` for relative direct child selectors'
+
+      await t.test(
+        'should yield `false` for relative direct child selectors',
+        async function () {
+          assert.ok(!matches('a:has(> c)', u('a', [u('b', [u('c')])])))
+        }
       )
-      assert.ok(
-        matches('a:has(> c, > b)', u('a', [u('b', [u('b')])])),
-        'should support a list of relative selectors'
+
+      await t.test(
+        'should support a list of relative selectors',
+        async function () {
+          assert.ok(matches('a:has(> c, > b)', u('a', [u('b', [u('b')])])))
+        }
       )
     })
 

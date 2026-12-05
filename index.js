@@ -77,6 +77,8 @@ export function selectAll(selector, tree) {
 }
 
 /**
+ * Create state.
+ *
  * @param {string} selector
  *   Selector to parse.
  * @param {Node | null | undefined} tree
