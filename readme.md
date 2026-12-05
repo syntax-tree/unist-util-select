@@ -258,17 +258,23 @@ Yields:
   this stringifies values on the tree)
 * [x] `[attr^=value]`
   (attribute begins with;
-  only works on strings)
+  only works on strings;
+  never matches an empty `value`)
 * [x] `[attr$=value]`
   (attribute ends with;
-  only works on strings)
+  only works on strings;
+  never matches an empty `value`)
 * [x] `[attr*=value]`
   (attribute contains;
-  only works on strings)
+  only works on strings;
+  never matches an empty `value`)
 * [x] `[attr~=value]`
   (attribute contains;
   checks if `value` is in the array if there’s an array on the tree,
-  otherwise same as attribute equality)
+  otherwise same as attribute equality;
+  never matches an empty `value` or one with whitespace)
+* [x] `[attr… i]` (attribute case-insensitive)
+* [x] `[attr… s]` (attribute case-sensitive) (useless, default)
 * [x] `:is()` (functional pseudo-class)
 * [x] `:has()`
   (functional pseudo-class;

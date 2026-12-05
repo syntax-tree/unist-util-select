@@ -387,6 +387,19 @@ test('select.matches()', async function (t) {
         assert.ok(!matches('[foo^=false]', u('a', {foo: false})))
       }
     )
+    await t.test(
+      'should yield `false` if value is empty (string)',
+      async function () {
+        assert.ok(!matches('[foo^=""]', u('a', {foo: 'alpha'})))
+      }
+    )
+
+    await t.test(
+      'should yield `false` if value is empty (empty string)',
+      async function () {
+        assert.ok(!matches('[foo^=""]', u('a', {foo: ''})))
+      }
+    )
   })
 
   await t.test('attributes, ends: `[attr$=value]`', async function (t) {
@@ -431,6 +444,19 @@ test('select.matches()', async function (t) {
         assert.ok(!matches('[foo$=false]', u('a', {foo: false})))
       }
     )
+    await t.test(
+      'should yield `false` if value is empty (string)',
+      async function () {
+        assert.ok(!matches('[foo$=""]', u('a', {foo: 'alpha'})))
+      }
+    )
+
+    await t.test(
+      'should yield `false` if value is empty (empty string)',
+      async function () {
+        assert.ok(!matches('[foo$=""]', u('a', {foo: ''})))
+      }
+    )
   })
 
   await t.test('attributes, contains: `[attr*=value]`', async function (t) {
@@ -473,6 +499,19 @@ test('select.matches()', async function (t) {
       'should yield `false` if not string (boolean, false)',
       async function () {
         assert.ok(!matches('[foo*=false]', u('a', {foo: false})))
+      }
+    )
+    await t.test(
+      'should yield `false` if value is empty (string)',
+      async function () {
+        assert.ok(!matches('[foo*=""]', u('a', {foo: 'alpha'})))
+      }
+    )
+
+    await t.test(
+      'should yield `false` if value is empty (empty string)',
+      async function () {
+        assert.ok(!matches('[foo*=""]', u('a', {foo: ''})))
       }
     )
   })
@@ -632,6 +671,38 @@ test('select.matches()', async function (t) {
           )
         }
       )
+
+      await t.test(
+        'should yield `false` if value is empty (string)',
+        async function () {
+          assert.ok(!matches('[foo~=""]', u('a', {foo: ''})))
+        }
+      )
+
+      await t.test(
+        'should yield `false` if value is empty (array)',
+        async function () {
+          assert.ok(!matches('[foo~=""]', u('a', {foo: ['']})))
+        }
+      )
+
+      await t.test(
+        'should yield `false` if value contains whitespace (string)',
+        async function () {
+          assert.ok(
+            !matches('[foo~="alpha bravo"]', u('a', {foo: 'alpha bravo'}))
+          )
+        }
+      )
+
+      await t.test(
+        'should yield `false` if value contains whitespace (array)',
+        async function () {
+          assert.ok(
+            !matches('[foo~="alpha bravo"]', u('a', {foo: ['alpha bravo']}))
+          )
+        }
+      )
     }
   )
 
@@ -683,6 +754,62 @@ test('select.matches()', async function (t) {
     await t.test('should match insensitively with `i` (#4)', async function () {
       assert.ok(matches('[x=Y i]', u('a', {x: 'Y'})))
     })
+
+    await t.test(
+      'should match insensitively with `i` (`^=`)',
+      async function () {
+        assert.ok(matches('[x^=al i]', u('a', {x: 'ALPHA'})))
+      }
+    )
+
+    await t.test(
+      'should match insensitively with `i` (`$=`)',
+      async function () {
+        assert.ok(matches('[x$=ha i]', u('a', {x: 'ALPHA'})))
+      }
+    )
+
+    await t.test(
+      'should match insensitively with `i` (`*=`)',
+      async function () {
+        assert.ok(matches('[x*=lph i]', u('a', {x: 'ALPHA'})))
+      }
+    )
+
+    await t.test(
+      'should match insensitively with `i` (`|=`)',
+      async function () {
+        assert.ok(matches('[x|=en i]', u('a', {x: 'EN-gb'})))
+      }
+    )
+
+    await t.test(
+      'should match insensitively with `i` (`~=`, string)',
+      async function () {
+        assert.ok(matches('[x~=alpha i]', u('a', {x: 'ALPHA'})))
+      }
+    )
+
+    await t.test(
+      'should match insensitively with `i` (`~=`, array)',
+      async function () {
+        assert.ok(matches('[x~=bravo i]', u('a', {x: ['ALPHA', 'BRAVO']})))
+      }
+    )
+
+    await t.test(
+      'should match sensitively without `i` (`^=`)',
+      async function () {
+        assert.ok(!matches('[x^=al]', u('a', {x: 'ALPHA'})))
+      }
+    )
+
+    await t.test(
+      'should match sensitively without `i` (`~=`, array)',
+      async function () {
+        assert.ok(!matches('[x~=bravo]', u('a', {x: ['ALPHA', 'BRAVO']})))
+      }
+    )
   })
 
   await t.test('pseudo-classes', async function (t) {

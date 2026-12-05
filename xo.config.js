@@ -8,6 +8,7 @@ const xoConfig = [
     name: 'default',
     prettier: 'compat',
     rules: {
+      complexity: 'off',
       curly: 'off',
       'jsdoc/check-indentation': 'off',
       'jsdoc/check-line-alignment': 'off',
