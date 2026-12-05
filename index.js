@@ -5,6 +5,13 @@
 
 /**
  * @typedef {Record<string, unknown> & {type: string, position?: Position | undefined}} NodeLike
+ *   Node-like value.
+ *
+ *   Any object with a `type` field,
+ *   which is useful for nodes from syntax trees that are not registered with
+ *   `@types/unist`.
+ *
+ *   To do: next major: do not expose this type.
  */
 
 import {parse} from './lib/parse.js'
@@ -14,13 +21,16 @@ import {walk} from './lib/walk.js'
 /**
  * Check that the given `node` matches `selector`.
  *
- * This only checks the node itself, not the surrounding tree.
- * Thus, nesting in selectors is not supported (`paragraph strong`,
- * `paragraph > strong`), neither are selectors like `:first-child`, etc.
- * This only checks that the given node matches the selector.
+ * This only checks the node itself,
+ * not the surrounding tree.
+ * Thus,
+ * nesting in selectors is not supported
+ * (`paragraph strong`, `paragraph > strong`),
+ * neither are selectors like `:first-child`,
+ * etc.
  *
  * @param {string} selector
- *   CSS selector, such as (`heading`, `link, linkReference`).
+ *   CSS selector (such as `heading` or `link, linkReference`).
  * @param {Node | NodeLike | null | undefined} [node]
  *   Node that might match `selector`.
  * @returns {boolean}
@@ -40,14 +50,14 @@ export function matches(selector, node) {
  * Searches the tree in *preorder*.
  *
  * @param {string} selector
- *   CSS selector, such as (`heading`, `link, linkReference`).
+ *   CSS selector (such as `heading` or `link, linkReference`).
  * @param {Node | NodeLike | null | undefined} [tree]
  *   Tree to search.
  * @returns {Node | undefined}
- *   First node in `tree` that matches `selector` or `null` if nothing is
- *   found.
+ *   First node in `tree` that matches `selector`.
  *
  *   This could be `tree` itself.
+ *   `undefined` if nothing is found.
  */
 export function select(selector, tree) {
   const state = createState(selector, tree)
@@ -62,7 +72,7 @@ export function select(selector, tree) {
  * Searches the tree in *preorder*.
  *
  * @param {string} selector
- *   CSS selector, such as (`heading`, `link, linkReference`).
+ *   CSS selector (such as `heading` or `link, linkReference`).
  * @param {Node | NodeLike | null | undefined} [tree]
  *   Tree to search.
  * @returns {Array<Node>}

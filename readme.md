@@ -1,14 +1,12 @@
 # unist-util-select
 
-[![Build][build-badge]][build]
-[![Coverage][coverage-badge]][coverage]
-[![Downloads][downloads-badge]][downloads]
-[![Size][size-badge]][size]
-[![Sponsors][sponsors-badge]][collective]
-[![Backers][backers-badge]][collective]
-[![Chat][chat-badge]][chat]
+[![Build][badge-build-image]][badge-build-url]
+[![Coverage][badge-coverage-image]][badge-coverage-url]
+[![Downloads][badge-downloads-image]][badge-downloads-url]
+[![Size][badge-size-image]][badge-size-url]
 
-[unist][] utility with equivalents for `querySelector`, `querySelectorAll`,
+[unist][github-unist] utility with equivalents for `querySelector`,
+`querySelectorAll`,
 and `matches`.
 
 ## Contents
@@ -18,11 +16,11 @@ and `matches`.
 * [Install](#install)
 * [Use](#use)
 * [API](#api)
-  * [`matches(selector, node)`](#matchesselector-node)
-  * [`select(selector, tree)`](#selectselector-tree)
-  * [`selectAll(selector, tree)`](#selectallselector-tree)
+  * [`matches(selector[, node])`](#matchesselector-node)
+  * [`select(selector[, tree])`](#selectselector-tree)
+  * [`selectAll(selector[, tree])`](#selectallselector-tree)
 * [Support](#support)
-* [Types](#types)
+* [Syntax tree](#syntax-tree)
 * [Compatibility](#compatibility)
 * [Related](#related)
 * [Contribute](#contribute)
@@ -30,47 +28,50 @@ and `matches`.
 
 ## What is this?
 
-This package lets you find nodes in a tree, similar to how `querySelector`,
-`querySelectorAll`, and `matches` work with the DOM.
+This package lets you find nodes in a tree,
+similar to how `querySelector`,
+`querySelectorAll`,
+and `matches` work with the DOM.
 
-One notable difference between DOM and hast is that DOM nodes have references
-to their parents, meaning that `document.body.matches(':last-child')` can
-be evaluated to check whether the body is the last child of its parent.
-This information is not stored in hast, so selectors like that don’t work.
+One notable difference between DOM and unist is that DOM nodes have
+references to their parents,
+meaning that `document.body.matches(':last-child')` can be evaluated to check
+whether the body is the last child of its parent.
+This information is not stored in unist,
+so selectors like that don’t work.
 
 ## When should I use this?
 
 This utility works on any unist syntax tree and you can select all node types.
-If you are working with [hast][], and only want to select elements, use
-[`hast-util-select`][hast-util-select] instead.
+If you are working with [hast][github-hast] and only want to select elements,
+use [`hast-util-select`][github-hast-util-select] instead.
 
-This is a small utility that is quite useful, but is rather slow if you use it a
-lot.
-For each call, it has to walk the entire tree.
-In some cases, walking the tree once with [`unist-util-visit`][unist-util-visit]
-is smarter, such as when you want to change certain nodes.
-On the other hand, this is quite powerful and fast enough for many other cases.
+This is a small utility that is quite useful,
+but is rather slow if you use it a lot.
+For each call,
+it has to walk the entire tree.
+In some cases,
+walking the tree once with [`unist-util-visit`][github-unist-util-visit] is
+smarter,
+such as when you want to change certain nodes.
+On the other hand,
+this is quite powerful and fast enough for many other cases.
 
 ## Install
 
-This package is [ESM only][esm].
-In Node.js (version 16+), install with [npm][]:
+This package is [ESM only][github-gist-esm].
+In Node.js (version 16+),
+install with [npm][npmjs-install]:
 
 ```sh
 npm install unist-util-select
-```
-
-In Deno with [`esm.sh`][esmsh]:
-
-```js
-import {matches, select, selectAll} from "https://esm.sh/unist-util-select@5"
 ```
 
 In browsers with [`esm.sh`][esmsh]:
 
 ```html
 <script type="module">
-  import {matches, select, selectAll} from "https://esm.sh/unist-util-select@5?bundle"
+  import {matches, select, selectAll} from 'https://esm.sh/unist-util-select@5?bundle'
 </script>
 ```
 
@@ -101,24 +102,31 @@ console.log(selectAll('code ~ :nth-child(even)', tree))
 
 ## API
 
-This package exports the identifiers [`matches`][api-matches],
-[`select`][api-select], and [`selectAll`][api-select-all].
+This package exports the identifiers
+[`matches`][api-matches],
+[`select`][api-select],
+and
+[`selectAll`][api-select-all].
 There is no default export.
+It exports no additional [TypeScript][] types.
 
-### `matches(selector, node)`
+### `matches(selector[, node])`
 
 Check that the given `node` matches `selector`.
 
-This only checks the node itself, not the surrounding tree.
-Thus, nesting in selectors is not supported (`paragraph strong`,
-`paragraph > strong`), neither are selectors like `:first-child`, etc.
-This only checks that the given node matches the selector.
+This only checks the node itself,
+not the surrounding tree.
+Thus,
+nesting in selectors is not supported
+(`paragraph strong`, `paragraph > strong`),
+neither are selectors like `:first-child`,
+etc.
 
 ###### Parameters
 
-* `selector` (`string`)
-  — CSS selector, such as (`heading`, `link, linkReference`).
-* `node` ([`Node`][node], optional)
+* `selector` (`string`, required)
+  — CSS selector (such as `heading` or `link, linkReference`)
+* `node` ([`Node`][github-unist-node], optional)
   — node that might match `selector`
 
 ###### Returns
@@ -135,24 +143,26 @@ matches('strong, em', u('strong', [u('text', 'important')])) // => true
 matches('[lang]', u('code', {lang: 'js'}, 'console.log(1)')) // => true
 ```
 
-### `select(selector, tree)`
+### `select(selector[, tree])`
 
 Select the first node that matches `selector` in the given `tree`.
 
-Searches the tree in *[preorder][]*.
+Searches the tree in *[preorder][github-unist-preorder]*.
 
 ###### Parameters
 
-* `selector` (`string`)
-  — CSS selector, such as (`heading`, `link, linkReference`).
-* `tree` ([`Node`][node], optional)
+* `selector` (`string`, required)
+  — CSS selector (such as `heading` or `link, linkReference`)
+* `tree` ([`Node`][github-unist-node], optional)
   — tree to search
 
 ###### Returns
 
-First node in `tree` that matches `selector` or `undefined` if nothing is found.
+First node in `tree` that matches `selector`
+([`Node`][github-unist-node] or `undefined`).
 
 This could be `tree` itself.
+`undefined` if nothing is found.
 
 ###### Example
 
@@ -180,22 +190,23 @@ Yields:
 {type: 'paragraph', children: [{type: 'text', value: 'Delta'}]}
 ```
 
-### `selectAll(selector, tree)`
+### `selectAll(selector[, tree])`
 
 Select all nodes that match `selector` in the given `tree`.
 
-Searches the tree in *[preorder][]*.
+Searches the tree in *[preorder][github-unist-preorder]*.
 
 ###### Parameters
 
-* `selector` (`string`)
-  — CSS selector, such as (`heading`, `link, linkReference`).
-* `tree` ([`Node`][node], optional)
+* `selector` (`string`, required)
+  — CSS selector (such as `heading` or `link, linkReference`)
+* `tree` ([`Node`][github-unist-node], optional)
   — tree to search
 
 ###### Returns
 
-Nodes in `tree` that match `selector`.
+Nodes in `tree` that match `selector`
+([`Array<Node>`][github-unist-node]).
 
 This could include `tree` itself.
 
@@ -239,23 +250,42 @@ Yields:
 * [x] `blockquote > paragraph` (combinator: child selector)
 * [x] `code + paragraph` (combinator: adjacent sibling selector)
 * [x] `code ~ paragraph` (combinator: general sibling selector)
-* [x] `[attr]` (attribute existence, checks that the value on the tree is not
-  nullish)
-* [x] `[attr=value]` (attribute equality, this stringifies values on the tree)
-* [x] `[attr^=value]` (attribute begins with, only works on strings)
-* [x] `[attr$=value]` (attribute ends with, only works on strings)
-* [x] `[attr*=value]` (attribute contains, only works on strings)
-* [x] `[attr~=value]` (attribute contains, checks if `value` is in the array,
-  if there’s an array on the tree, otherwise same as attribute equality)
+* [x] `[attr]`
+  (attribute existence;
+  checks that the value on the tree is not nullish)
+* [x] `[attr=value]`
+  (attribute equality;
+  this stringifies values on the tree)
+* [x] `[attr^=value]`
+  (attribute begins with;
+  only works on strings)
+* [x] `[attr$=value]`
+  (attribute ends with;
+  only works on strings)
+* [x] `[attr*=value]`
+  (attribute contains;
+  only works on strings)
+* [x] `[attr~=value]`
+  (attribute contains;
+  checks if `value` is in the array if there’s an array on the tree,
+  otherwise same as attribute equality)
 * [x] `:is()` (functional pseudo-class)
-* [x] `:has()` (functional pseudo-class; also supports `a:has(> b)`)
+* [x] `:has()`
+  (functional pseudo-class;
+  also supports `a:has(> b)`)
 * [x] `:not()` (functional pseudo-class)
-* [x] `:blank` (pseudo-class, blank and empty are the same: a parent without
-  children, or a node without value)
-* [x] `:empty` (pseudo-class, blank and empty are the same: a parent without
-  children, or a node without value)
-* [x] `:root` (pseudo-class, matches the given node)
-* [x] `:scope` (pseudo-class, matches the given node)
+* [x] `:blank`
+  (pseudo-class;
+  blank and empty are the same:
+  a parent without children,
+  or a node without value)
+* [x] `:empty`
+  (pseudo-class;
+  blank and empty are the same:
+  a parent without children,
+  or a node without value)
+* [x] `:root` (pseudo-class; matches the given node)
+* [x] `:scope` (pseudo-class; matches the given node)
 * [x] \* `:first-child` (pseudo-class)
 * [x] \* `:first-of-type` (pseudo-class)
 * [x] \* `:last-child` (pseudo-class)
@@ -272,45 +302,50 @@ Yields:
 * \* — not supported in `matches`
 * `:any()` and `:matches()` are renamed to `:is()` in CSS
 
-## Types
+## Syntax tree
 
-This package is fully typed with [TypeScript][].
-It exports no additional types.
+The syntax tree is [unist][github-unist].
 
 ## Compatibility
 
 Projects maintained by the unified collective are compatible with maintained
 versions of Node.js.
 
-When we cut a new major release, we drop support for unmaintained versions of
-Node.
-This means we try to keep the current release line, `unist-util-select@^5`,
+When we cut a new major release,
+we drop support for unmaintained versions of Node.
+This means we try to keep the current release line,
+`unist-util-select@5`,
 compatible with Node.js 16.
 
 ## Related
 
-* [`unist-util-is`](https://github.com/syntax-tree/unist-util-is)
+* [`unist-util-is`][github-unist-util-is]
   — check if a node passes a test
-* [`unist-util-visit`][unist-util-visit]
+* [`unist-util-visit`][github-unist-util-visit]
   — recursively walk over nodes
-* [`unist-util-visit-parents`](https://github.com/syntax-tree/unist-util-visit-parents)
-  — like `visit`, but with a stack of parents
-* [`unist-builder`](https://github.com/syntax-tree/unist-builder)
+* [`unist-util-visit-parents`][github-unist-util-visit-parents]
+  — like `visit`,
+  but with a stack of parents
+* [`unist-builder`][github-unist-builder]
   — create unist trees
 
 ## Contribute
 
-See [`contributing.md`][contributing] in [`syntax-tree/.github`][health] for
-ways to get started.
-See [`support.md`][help] for ways to get help.
+See
+[`contributing.md`][health-contributing]
+in
+[`syntax-tree/.github`][health]
+for ways to get started.
+See [`support.md`][health-support] for ways to get help.
 
-This project has a [code of conduct][coc].
-By interacting with this repository, organization, or community you agree to
-abide by its terms.
+This project has a [code of conduct][health-coc].
+By interacting with this repository,
+organization,
+or community you agree to abide by its terms.
 
 ## License
 
-[MIT][license] © Eugene Sharygin
+[MIT][file-license] © Eugene Sharygin
 
 <!-- Definitions -->
 
@@ -320,58 +355,54 @@ abide by its terms.
 
 [api-select-all]: #selectallselector-tree
 
-[backers-badge]: https://opencollective.com/unified/backers/badge.svg
+[badge-build-image]: https://github.com/syntax-tree/unist-util-select/workflows/main/badge.svg
 
-[build]: https://github.com/syntax-tree/unist-util-select/actions
+[badge-build-url]: https://github.com/syntax-tree/unist-util-select/actions
 
-[build-badge]: https://github.com/syntax-tree/unist-util-select/workflows/main/badge.svg
+[badge-coverage-image]: https://img.shields.io/codecov/c/github/syntax-tree/unist-util-select.svg
 
-[chat]: https://github.com/syntax-tree/unist/discussions
+[badge-coverage-url]: https://codecov.io/github/syntax-tree/unist-util-select
 
-[chat-badge]: https://img.shields.io/badge/chat-discussions-success.svg
+[badge-downloads-image]: https://img.shields.io/npm/dm/unist-util-select.svg
 
-[coc]: https://github.com/syntax-tree/.github/blob/main/code-of-conduct.md
+[badge-downloads-url]: https://www.npmjs.com/package/unist-util-select
 
-[collective]: https://opencollective.com/unified
+[badge-size-image]: https://img.shields.io/bundlejs/size/unist-util-select
 
-[contributing]: https://github.com/syntax-tree/.github/blob/main/contributing.md
-
-[coverage]: https://codecov.io/github/syntax-tree/unist-util-select
-
-[coverage-badge]: https://img.shields.io/codecov/c/github/syntax-tree/unist-util-select.svg
-
-[downloads]: https://www.npmjs.com/package/unist-util-select
-
-[downloads-badge]: https://img.shields.io/npm/dm/unist-util-select.svg
-
-[esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
+[badge-size-url]: https://bundlejs.com/?q=unist-util-select
 
 [esmsh]: https://esm.sh
 
-[hast]: https://github.com/syntax-tree/hast
+[file-license]: license
 
-[hast-util-select]: https://github.com/syntax-tree/hast-util-select
+[github-gist-esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
+
+[github-hast]: https://github.com/syntax-tree/hast
+
+[github-hast-util-select]: https://github.com/syntax-tree/hast-util-select
+
+[github-unist]: https://github.com/syntax-tree/unist
+
+[github-unist-builder]: https://github.com/syntax-tree/unist-builder
+
+[github-unist-node]: https://github.com/syntax-tree/unist#node
+
+[github-unist-preorder]: https://github.com/syntax-tree/unist#preorder
+
+[github-unist-util-is]: https://github.com/syntax-tree/unist-util-is
+
+[github-unist-util-visit]: https://github.com/syntax-tree/unist-util-visit
+
+[github-unist-util-visit-parents]: https://github.com/syntax-tree/unist-util-visit-parents
 
 [health]: https://github.com/syntax-tree/.github
 
-[help]: https://github.com/syntax-tree/.github/blob/main/support.md
+[health-coc]: https://github.com/syntax-tree/.github/blob/main/code-of-conduct.md
 
-[license]: license
+[health-contributing]: https://github.com/syntax-tree/.github/blob/main/contributing.md
 
-[node]: https://github.com/syntax-tree/unist#node
+[health-support]: https://github.com/syntax-tree/.github/blob/main/support.md
 
-[npm]: https://docs.npmjs.com/cli/install
-
-[preorder]: https://github.com/syntax-tree/unist#preorder
-
-[size]: https://bundlejs.com/?q=unist-util-select
-
-[size-badge]: https://img.shields.io/badge/dynamic/json?label=minzipped%20size&query=$.size.compressedSize&url=https://deno.bundlejs.com/?q=unist-util-select
-
-[sponsors-badge]: https://opencollective.com/unified/sponsors/badge.svg
+[npmjs-install]: https://docs.npmjs.com/cli/install
 
 [typescript]: https://www.typescriptlang.org
-
-[unist]: https://github.com/syntax-tree/unist
-
-[unist-util-visit]: https://github.com/syntax-tree/unist-util-visit
