@@ -54,6 +54,31 @@ test('select.selectAll()', async function (t) {
         selectAll('::before', u('a'))
       }, /Invalid selector: `::before`/)
     })
+
+    await t.test('should throw on column combinators', async function () {
+      assert.throws(function () {
+        selectAll('a || b', u('a'))
+      }, /Invalid selector: `\|\|`/)
+    })
+
+    await t.test(
+      'should throw on column combinators in `:has()`',
+      async function () {
+        assert.throws(function () {
+          selectAll(':has(|| b)', u('a'))
+        }, /Invalid selector: `\|\|`/)
+      }
+    )
+
+    const namespaces = ['ns|a', '*|a', '|a', '[ns|x]', '[*|x]', '[|x]']
+
+    for (const selector of namespaces) {
+      await t.test('should throw on `' + selector + '`', async function () {
+        assert.throws(function () {
+          selectAll(selector, u('a'))
+        }, /Namespaces are not enabled/)
+      })
+    }
   })
 
   await t.test('general', async function (t) {
