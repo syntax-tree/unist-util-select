@@ -268,6 +268,9 @@ Yields:
   (attribute contains;
   only works on strings;
   never matches an empty `value`)
+* [x] `[attr|=value]`
+  (attribute equality or prefix followed by `-`;
+  only works on strings)
 * [x] `[attr~=value]`
   (attribute contains;
   checks if `value` is in the array if there’s an array on the tree,

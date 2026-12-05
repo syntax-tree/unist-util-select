@@ -387,6 +387,7 @@ test('select.matches()', async function (t) {
         assert.ok(!matches('[foo^=false]', u('a', {foo: false})))
       }
     )
+
     await t.test(
       'should yield `false` if value is empty (string)',
       async function () {
@@ -671,7 +672,6 @@ test('select.matches()', async function (t) {
           )
         }
       )
-
       await t.test(
         'should yield `false` if value is empty (string)',
         async function () {
@@ -705,6 +705,57 @@ test('select.matches()', async function (t) {
       )
     }
   )
+
+  await t.test('attributes, prefix: `[attr|=value]`', async function (t) {
+    await t.test(
+      'should yield `true` if attribute matches (string)',
+      async function () {
+        assert.ok(matches('[foo|=en]', u('a', {foo: 'en'})))
+      }
+    )
+
+    await t.test(
+      'should yield `true` if attribute matches (prefix)',
+      async function () {
+        assert.ok(matches('[foo|=en]', u('a', {foo: 'en-GB'})))
+      }
+    )
+
+    await t.test(
+      'should yield `false` if not matches (string)',
+      async function () {
+        assert.ok(!matches('[foo|=en]', u('a', {foo: 'nl'})))
+      }
+    )
+
+    await t.test(
+      'should yield `false` if not matches (prefix without dash)',
+      async function () {
+        assert.ok(!matches('[foo|=en]', u('a', {foo: 'eng'})))
+      }
+    )
+
+    await t.test(
+      'should yield `true` if attribute matches (empty)',
+      async function () {
+        assert.ok(matches('[foo|=""]', u('a', {foo: '-x'})))
+      }
+    )
+
+    await t.test(
+      'should yield `false` if not string (number)',
+      async function () {
+        assert.ok(!matches('[foo|="1"]', u('a', {foo: 1})))
+      }
+    )
+
+    await t.test(
+      'should yield `false` if not string (array)',
+      async function () {
+        assert.ok(!matches('[foo|=en]', u('a', {foo: ['en']})))
+      }
+    )
+  })
 
   await t.test('attributes, case modifiers `[attr i]`', async function (t) {
     await t.test(
