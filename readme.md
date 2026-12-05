@@ -61,7 +61,7 @@ this is quite powerful and fast enough for many other cases.
 ## Install
 
 This package is [ESM only][github-gist-esm].
-In Node.js (version 16+),
+In Node.js (version 22+),
 install with [npm][npmjs-install]:
 
 ```sh
@@ -72,7 +72,7 @@ In browsers with [`esm.sh`][esmsh]:
 
 ```html
 <script type="module">
-  import {matches, select, selectAll} from 'https://esm.sh/unist-util-select@5?bundle'
+  import {matches, select, selectAll} from 'https://esm.sh/unist-util-select@6?bundle'
 </script>
 ```
 
@@ -404,8 +404,8 @@ versions of Node.js.
 When we cut a new major release,
 we drop support for unmaintained versions of Node.
 This means we try to keep the current release line,
-`unist-util-select@5`,
-compatible with Node.js 16.
+`unist-util-select@6`,
+compatible with Node.js 22.
 
 ## Related
 
