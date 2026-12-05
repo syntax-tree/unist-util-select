@@ -273,9 +273,9 @@ Yields:
   (attribute equality or prefix followed by `-`;
   only works on strings)
 * [x] `[attr~=value]`
-  (attribute contains;
+  (attribute contains in a list;
   checks if `value` is in the array if there’s an array on the tree,
-  otherwise same as attribute equality;
+  otherwise if `value` is in the stringified value split on whitespace;
   never matches an empty `value` or one with whitespace)
 * [x] `[attr… i]` (attribute case-insensitive)
 * [x] `[attr… s]` (attribute case-sensitive) (useless, default)

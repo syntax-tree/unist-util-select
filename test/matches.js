@@ -528,6 +528,29 @@ test('select.matches()', async function (t) {
       )
 
       await t.test(
+        'should yield `true` if attribute is contained (string)',
+        async function () {
+          assert.ok(matches('[foo~=bravo]', u('a', {foo: 'alpha bravo'})))
+        }
+      )
+
+      await t.test(
+        'should yield `true` if attribute is contained (string, whitespace)',
+        async function () {
+          assert.ok(
+            matches('[foo~=bravo]', u('a', {foo: '\talpha\n bravo\r\n'}))
+          )
+        }
+      )
+
+      await t.test(
+        'should yield `false` if attribute is not contained (string)',
+        async function () {
+          assert.ok(!matches('[foo~=alp]', u('a', {foo: 'alpha bravo'})))
+        }
+      )
+
+      await t.test(
         'should yield `true` if attribute matches (number)',
         async function () {
           assert.ok(matches('[foo~="1"]', u('a', {foo: 1})))
@@ -542,10 +565,10 @@ test('select.matches()', async function (t) {
       )
 
       await t.test(
-        'should yield `true` if attribute matches (array, 2)',
+        'should yield `false` if not matches (array, joined)',
         async function () {
           assert.ok(
-            matches('[foo~="alpha,bravo"]', u('a', {foo: ['alpha', 'bravo']}))
+            !matches('[foo~="alpha,bravo"]', u('a', {foo: ['alpha', 'bravo']}))
           )
         }
       )
@@ -813,7 +836,7 @@ test('select.matches()', async function (t) {
     await t.test(
       'should match insensitively with `i` (`~=`, string)',
       async function () {
-        assert.ok(matches('[x~=alpha i]', u('a', {x: 'ALPHA'})))
+        assert.ok(matches('[x~=bravo i]', u('a', {x: 'ALPHA BRAVO'})))
       }
     )
 
